@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RoyalFlare Casino - Where Fortune Meets Elegance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+  :root {
+    --primary: #2D1B4E;
+    --accent: #C9A84C;
+    --surface: #1A0F2E;
+    --text: #FFFFFF;
+    --text-muted: #B8A9D4;
+    --border: #4A2D7A;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-royal { font-family: 'Playfair Display', serif; }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #C9A84C 0%, #E8D48B 50%, #C9A84C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #C9A84C 0%, #E8D48B 50%, #C9A84C 100%);
+    color: #1A0F2E;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transition: all 0.3s ease;
+    border-radius: 9999px;
+    padding: 1rem 2rem;
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-gold:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(201, 168, 76, 0.5);
+  }
+
+  .btn-gold-outline {
+    border: 1.5px solid #C9A84C;
+    color: #C9A84C;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    border-radius: 9999px;
+    padding: 0.6rem 1.4rem;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+  }
+
+  .btn-gold-outline:hover {
+    background: rgba(201,168,76,0.15);
+    transform: scale(1.05);
+  }
+
+  .btn-ghost {
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--text-muted);
+    border-radius: 9999px;
+    padding: 0.6rem 1.4rem;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+  }
+
+  .btn-ghost:hover {
+    border-color: #C9A84C;
+    color: #C9A84C;
+    transform: scale(1.03);
+  }
+
+  /* Hero gradient mesh */
+  .hero-bg {
+    background: linear-gradient(135deg, #0D0720 0%, #1A0F2E 30%, #2D1B4E 60%, #4A2D7A 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 20%, rgba(74,45,122,0.6) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(45, 27, 78, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 1rem;
+  }
+
+  .glass-dark {
+    background: rgba(26, 15, 46, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(74,45,122,0.5);
+    border-radius: 1rem;
+  }
+
+  /* Section backgrounds */
+  .section-primary { background-color: var(--primary); }
+  .section-surface { background-color: var(--surface); }
+  .section-deep { background-color: #0D0720; }
+
+  /* Gold border card */
+  .card-gold-border {
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 1rem;
+    background: rgba(26,15,46,0.8);
+    transition: all 0.3s ease;
+  }
+
+  .card-gold-border:hover {
+    border-color: #C9A84C;
+    box-shadow: 0 0 30px rgba(201,168,76,0.2);
+    transform: translateY(-4px);
+  }
+
+  /* LIVE badge */
+  .live-badge {
+    background: #DC2626;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    animation: pulse-live 1.4s infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  /* VIP progress */
+  .tier-bar-track {
+    height: 8px;
+    background: rgba(74,45,122,0.5);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .tier-bar-fill {
+    height: 100%;
+    width: 38%;
+    background: linear-gradient(90deg, #C9A84C 0%, #E8D48B 100%);
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(201,168,76,0.5);
+  }
+
+  /* Game card */
+  .game-card {
+    border-radius: 0.875rem;
+    overflow: hidden;
+    background: rgba(26,15,46,0.9);
+    border: 1px solid rgba(74,45,122,0.5);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .game-card:hover {
+    border-color: #C9A84C;
+    box-shadow: 0 0 24px rgba(201,168,76,0.25);
+    transform: translateY(-4px);
+  }
+
+  .game-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26,15,46,0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .game-card:hover .game-card-overlay {
+    opacity: 1;
+  }
+
+  /* Nav */
+  .nav-glass {
+    background: rgba(13,7,32,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+
+  /* Tab styles */
+  .tab-btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    color: #C9A84C;
+    border-color: rgba(201,168,76,0.35);
+    background: rgba(201,168,76,0.08);
+  }
+
+  /* Provider badge */
+  .provider-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    background: rgba(74,45,122,0.4);
+    border-radius: 0.25rem;
+    padding: 0.15rem 0.45rem;
+  }
+
+  /* Marble/VIP bg */
+  .vip-bg {
+    background: linear-gradient(135deg, #1A0F2E 0%, #2D1B4E 50%, #1A0F2E 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vip-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(201,168,76,0.03) 0px,
+      rgba(201,168,76,0.03) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+    pointer-events: none;
+  }
+
+  /* Footer */
+  .footer-bg {
+    background: linear-gradient(180deg, #0D0720 0%, #080412 100%);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(201,168,76,0.02) 0px,
+      rgba(201,168,76,0.02) 1px,
+      transparent 1px,
+      transparent 32px
+    );
+    pointer-events: none;
+  }
+
+  /* Mobile menu */
+  #mobile-menu {
+    display: none;
+  }
+
+  #mobile-menu.open {
+    display: block;
+  }
+
+  /* Scrollable tabs */
+  .tabs-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+
+  /* Testimonial quote */
+  .quote-mark {
+    font-size: 4rem;
+    line-height: 1;
+    opacity: 0.15;
+    color: #C9A84C;
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Payment icons */
+  .payment-icon {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.04em;
+  }
+
+  /* Responsive game grid */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .games-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .games-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* Live grid */
+  .live-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .live-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .live-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* Promo grid */
+  .promo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .promo-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .promo-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* VIP split */
+  .vip-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .vip-split { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Footer cols */
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-cols { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* Shimmer on CTA */
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .btn-gold-shimmer {
+    background: linear-gradient(90deg, #C9A84C 0%, #E8D48B 25%, #C9A84C 50%, #F0DC9B 75%, #C9A84C 100%);
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+    color: #1A0F2E;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-radius: 9999px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .btn-gold-shimmer:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(201,168,76,0.6);
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <div style="max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;">
+    <!-- Logo -->
+    <a href="#hero" style="display:flex;align-items:center;gap:0.5rem;text-decoration:none;">
+      <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.8rem;">diamond</span>
+      <span class="font-royal" style="color:#C9A84C;font-size:1.25rem;font-weight:700;letter-spacing:0.04em;">RoyalFlare</span>
+    </a>
+
+    <!-- Desktop nav links -->
+    <div style="display:none;" class="desktop-nav" id="desktop-nav-links">
+      <div style="display:flex;align-items:center;gap:2rem;">
+        <a href="#games" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;font-weight:600;transition:color 0.2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Crown Slots</a>
+        <a href="#live" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;font-weight:600;transition:color 0.2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Live Palace</a>
+        <a href="#promotions" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;font-weight:600;transition:color 0.2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Promotions</a>
+        <a href="#vip" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;font-weight:600;transition:color 0.2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">VIP</a>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="#hero" class="btn-gold" style="padding:0.6rem 1.4rem;font-size:0.85rem;display:none;" id="nav-cta">CLAIM YOUR CROWN</a>
+      <!-- Hamburger -->
+      <button id="hamburger-btn" onclick="toggleMobileMenu()" style="background:none;border:none;cursor:pointer;padding:0.5rem;" aria-label="Open menu">
+        <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.6rem;" id="hamburger-icon">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" style="border-top:1px solid rgba(201,168,76,0.12);">
+    <div style="padding:1.5rem;display:flex;flex-direction:column;gap:1.25rem;">
+      <a href="#games" onclick="closeMobileMenu()" style="color:var(--text-muted);text-decoration:none;font-weight:600;font-size:1rem;">Crown Slots</a>
+      <a href="#live" onclick="closeMobileMenu()" style="color:var(--text-muted);text-decoration:none;font-weight:600;font-size:1rem;">Live Palace</a>
+      <a href="#promotions" onclick="closeMobileMenu()" style="color:var(--text-muted);text-decoration:none;font-weight:600;font-size:1rem;">Promotions</a>
+      <a href="#vip" onclick="closeMobileMenu()" style="color:var(--text-muted);text-decoration:none;font-weight:600;font-size:1rem;">VIP</a>
+      <a href="#hero" onclick="closeMobileMenu()" class="btn-gold" style="text-align:center;padding:0.875rem 1.5rem;">CLAIM YOUR CROWN</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== BLOCK 1: HERO ===== -->
+<header id="hero" class="hero-bg" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 1.5rem 4rem;text-align:center;" data-aos="fade-in">
+  <!-- Background hero image with overlay -->
+  <div style="position:absolute;inset:0;z-index:0;">
+    <img src="https://images.pexels.com/photos/28860864/pexels-photo-28860864.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+         alt="Colorful Casino Royale neon sign lighting up the night on the Las Vegas Strip."
+         loading="lazy"
+         style="width:100%;height:100%;object-fit:cover;opacity:0.18;" />
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0D0720 0%,rgba(26,15,46,0.85) 40%,rgba(45,27,78,0.7) 100%);"></div>
+  </div>
+
+  <div style="position:relative;z-index:1;max-width:760px;margin:0 auto;">
+    <!-- Crown icon -->
+    <div data-aos="fade-up" data-aos-delay="100" style="margin-bottom:1.5rem;">
+      <span class="material-symbols-outlined" style="color:#C9A84C;font-size:3.5rem;filter:drop-shadow(0 0 20px rgba(201,168,76,0.5));">workspace_premium</span>
+    </div>
+
+    <h1 class="font-royal" data-aos="fade-up" data-aos-delay="150" style="font-size:clamp(2rem,6vw,3.5rem);font-weight:700;color:#FFFFFF;line-height:1.15;margin-bottom:1.25rem;">
+      Your Royal Welcome Awaits
+    </h1>
+
+    <p data-aos="fade-up" data-aos-delay="200" style="font-size:clamp(1rem,2.5vw,1.25rem);color:#C9A84C;font-weight:600;letter-spacing:0.06em;margin-bottom:0.75rem;">
+      250% UP TO EUR 2,500 + 250 FREE SPINS
+    </p>
+
+    <p data-aos="fade-up" data-aos-delay="250" style="color:var(--text-muted);font-size:1rem;margin-bottom:2.5rem;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7;">
+      Claim your exclusive 250% bonus up to EUR 2,500 plus 250 Free Spins on your first deposit.
+    </p>
+
+    <div data-aos="fade-up" data-aos-delay="300" style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+      <a href="#" class="btn-gold-shimmer rounded-full hover:scale-105 hover:shadow-xl" style="font-size:1.1rem;padding:1.1rem 3rem;text-decoration:none;">
+        CLAIM YOUR CROWN
+      </a>
+      <p style="font-size:0.78rem;color:var(--text-muted);letter-spacing:0.04em;">
+        18+ | T&amp;C apply | Play responsibly
+      </p>
+    </div>
+
+    <!-- Trust badges -->
+    <div data-aos="fade-up" data-aos-delay="400" style="display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:3rem;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.8rem;">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;color:#C9A84C;">verified_user</span>
+        Licensed &amp; Secure
+      </div>
+      <div style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.8rem;">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;color:#C9A84C;">speed</span>
+        Instant Withdrawals
+      </div>
+      <div style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.8rem;">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;color:#C9A84C;">support_agent</span>
+        24/7 VIP Support
+      </div>
+      <div style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.8rem;">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;color:#C9A84C;">payments</span>
+        10,000+ Games
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== BLOCK 2: GAME CATEGORIES ===== -->
+<section id="games" style="background:var(--primary);padding:5rem 1.5rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <h2 class="font-royal" data-aos="fade-up" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;text-align:center;margin-bottom:0.75rem;color:#FFFFFF;">
+      The Royal Collection
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center;color:var(--text-muted);margin-bottom:2.5rem;">
+      Curated from the finest game studios
+    </p>
+
+    <!-- Tabs -->
+    <div class="tabs-scroll" data-aos="fade-up" data-aos-delay="150" style="display:flex;gap:0.5rem;margin-bottom:2.5rem;padding-bottom:0.5rem;">
+      <button class="tab-btn active" onclick="setActiveTab(this)">Crown Slots</button>
+      <button class="tab-btn" onclick="setActiveTab(this)">Live Palace</button>
+      <button class="tab-btn" onclick="setActiveTab(this)">Grand Jackpots</button>
+      <button class="tab-btn" onclick="setActiveTab(this)">Table Royale</button>
+    </div>
+
+    <!-- Provider logos -->
+    <div data-aos="fade-up" data-aos-delay="200" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;justify-content:center;padding:1.25rem;background:rgba(26,15,46,0.6);border-radius:0.75rem;border:1px solid rgba(74,45,122,0.4);">
+      <span style="font-size:0.75rem;color:var(--text-muted);margin-right:0.5rem;font-weight:600;letter-spacing:0.06em;">POWERED BY:</span>
+      <span class="provider-badge">Evolution</span>
+      <span class="provider-badge">Pragmatic Play</span>
+      <span class="provider-badge">Play'n GO</span>
+      <span class="provider-badge">NetEnt</span>
+      <span class="provider-badge">Novomatic</span>
+      <span class="provider-badge">Red Tiger</span>
+      <span class="provider-badge">Yggdrasil</span>
+      <span class="provider-badge">iSoftBet</span>
+      <span class="provider-badge">Quickspin</span>
+      <span class="provider-badge">Relax Gaming</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCK 3: FEATURED GAMES ===== -->
+<section style="background:var(--surface);padding:5rem 1.5rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <h2 class="font-royal" data-aos="fade-up" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;text-align:center;margin-bottom:0.5rem;color:#FFFFFF;">
+      Handpicked for Royalty
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center;color:var(--text-muted);margin-bottom:3rem;">
+      The crown jewels of our game vault
+    </p>
+
+    <div class="games-grid">
+
+      <!-- Game 1 -->
+      <div class="game-card" data-aos="fade-up" data-aos-delay="100">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#1a0f2e,#2d1b4e);">
+          <img src="https://images.pexels.com/photos/4253690/pexels-photo-4253690.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="A close-up image of playing cards, highlighting King, Queen, Jack, Ace of Diamonds on dark background."
+               loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;opacity:0.75;" />
+          <div style="position:absolute;top:0.5rem;left:0.5rem;"><span class="provider-badge">Pragmatic Play</span></div>
+          <div class="game-card-overlay">
+            <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.8rem;">PLAY NOW</a>
+            <a href="#" class="btn-ghost" style="font-size:0.8rem;">TRY FREE</a>
+          </div>
+        </div>
+        <div style="padding:0.875rem;">
+          <p style="font-weight:700;font-size:0.9rem;color:#FFFFFF;margin-bottom:0.2rem;">Gates of Olympus 1000</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Pragmatic Play</p>
+        </div>
+      </div>
+
+      <!-- Game 2 -->
+      <div class="game-card" data-aos="fade-up" data-aos-delay="150">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#2d1b4e,#1a0f2e);">
+          <img src="https://images.pexels.com/photos/29790831/pexels-photo-29790831.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="Bright casino slot machines with colorful displays and no people present."
+               loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;opacity:0.75;" />
+          <div style="position:absolute;top:0.5rem;left:0.5rem;"><span class="provider-badge">Novomatic</span></div>
+          <div class="game-card-overlay">
+            <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.8rem;">PLAY NOW</a>
+            <a href="#" class="btn-ghost" style="font-size:0.8rem;">TRY FREE</a>
+          </div>
+        </div>
+        <div style="padding:0.875rem;">
+          <p style="font-weight:700;font-size:0.9rem;color:#FFFFFF;margin-bottom:0.2rem;">Book of Ra</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Novomatic</p>
+        </div>
+      </div>
+
+      <!-- Game 3 -->
+      <div class="game-card" data-aos="fade-up" data-aos-delay="200">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#1a0f2e,#3d2260);">
+          <img src="https://images.pexels.com/photos/6764687/pexels-photo-6764687.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="A close-up image of bitcoins placed on a sparkling gold glitter background, symbolizing cryptocurrency wealth."
+               loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;opacity:0.75;" />
+          <div style="position:absolute;top:0.5rem;left:0.5rem;"><span class="provider-badge">Pragmatic Play</span></div>
+          <div class="game-card-overlay">
+            <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.8rem;">PLAY NOW</a>
+            <a href="#" class="btn-ghost" style="font-size:0.8rem;">TRY FREE</a>
+          </div>
+        </div>
+        <div style="padding:0.875rem;">
+          <p style="font-weight:700;font-size:0.9rem;color:#FFFFFF;margin-bottom:0.2rem;">Sugar Rush 1000</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Pragmatic Play</p>
+        </div>
+      </div>
+
+      <!-- Game 4 -->
+      <div class="game-card" data-aos="fade-up" data-aos-delay="250">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#2d1b4e,#4a2d7a);">
+          <img src="https://images.pexels.com/photos/4253690/pexels-photo-4253690.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="A close-up image of playing cards on dark background."
+               loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;opacity:0.65;" />
+          <div style="position:absolute;top:0.5rem;left:0.5rem;"><span class="provider-badge">Pragmatic Play</span></div>
+          <div class="game-card-overlay">
+            <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.8rem;">PLAY NOW</a>
+            <a href="#" class="btn-ghost" style="font-size:0.8rem;">TRY FREE</a>
+          </div>
+        </div>
+        <div style="padding:0.875rem;">
+          <p style="font-weight:700;font-size:0.9rem;color:#FFFFFF;margin-bottom:0.2rem;">Sweet Bonanza 1000</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Pragmatic Play</p>
+        </div>
+      </div>
+
+      <!-- Game 5 -->
+      <div class="game-card" data-aos="fade-up" data-aos-delay="100">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#1a0f2e,#2d1b4e);">
+          <img src="https://images.pexels.com/photos/29790831/pexels-photo-29790831.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="Casino slot machines."
+               loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;opacity:0.7;" />
+          <div style="position:absolute;top:0.5rem;left:0.5rem;"><span class="provider-badge">Pragmatic Play</span></div>
+          <div class="game-card-overlay">
+            <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.8rem;">PLAY NOW</a>
+            <a href="#" class="btn-ghost" style="font-size:0.8rem;">TRY FREE</a>
+          </div>
+        </div>
+        <div style="padding:0.875rem;">
+          <p style="font-weight:700;font-size:0.9rem;color:#FFFFFF;margin-bottom:0.2rem;">Big Bass Vegas Double Down Deluxe</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Pragmatic Play</p>
+        </div>
+      </div>
+
+      <!-- Game 6 -->
+      <div class="game-card" data-aos="fade-up" data-aos-delay="150">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#2d1b4e,#1a0f2e);">
+          <img src="https://images.pexels.com/photos/6764687/pexels-photo-6764687.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="Gold glitter background."
+               loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;opacity:0.7;" />
+          <div style="position:absolute;top:0.5rem;left:0.5rem;"><span class="provider-badge">Novomatic</span></div>
+          <div class="game-card-overlay">
+            <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.8rem;">PLAY NOW</a>
+            <a href="#" class="btn-ghost" style="font-size:0.8rem;">TRY FREE</a>
+          </div>
+        </div>
+        <div style="padding:0.875rem;">
+          <p style="font-weight:700;font-size:0.9rem;color:#FFFFFF;margin-bottom:0.2rem;">Sizzling Hot Deluxe</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Novomatic</p>
+        </div>
+      </div>
+
+      <!-- Game 7 -->
+      <div class="game-card" data-aos="fade-up" data-aos-delay="200">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#1a0f2e,#4a2d7a);">
+          <img src="https://images.pexels.com/photos/4253690/pexels-photo-4253690.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="Playing cards on dark background."
+               loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;opacity:0.65;" />
+          <div style="position:absolute;top:0.5rem;left:0.5rem;"><span class="provider-badge">Pragmatic Play</span></div>
+          <div class="game-card-overlay">
+            <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.8rem;">PLAY NOW</a>
+            <a href="#" class="btn-ghost" style="font-size:0.8rem;">TRY FREE</a>
+          </div>
+        </div>
+        <div style="padding:0.875rem;">
+          <p style="font-weight:700;font-size:0.9rem;color:#FFFFFF;margin-bottom:0.2rem;">Zeus vs Hades - Gods of War</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Pragmatic Play</p>
+        </div>
+      </div>
+
+      <!-- Game 8 -->
+      <div class="game-card" data-aos="fade-up" data-aos-delay="250">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#2d1b4e,#1a0f2e);">
+          <img src="https://images.pexels.com/photos/29790831/pexels-photo-29790831.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="Slot machines."
+               loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;opacity:0.7;" />
+          <div style="position:absolute;top:0.5rem;left:0.5rem;"><span class="provider-badge">Novomatic</span></div>
+          <div class="game-card-overlay">
+            <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.8rem;">PLAY NOW</a>
+            <a href="#" class="btn-ghost" style="font-size:0.8rem;">TRY FREE</a>
+          </div>
+        </div>
+        <div style="padding:0.875rem;">
+          <p style="font-weight:700;font-size:0.9rem;color:#FFFFFF;margin-bottom:0.2rem;">Lucky Lady's Charm Deluxe</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Novomatic</p>
+        </div>
+      </div>
+
+    </div><!-- /games-grid -->
+
+    <div data-aos="fade-up" style="text-align:center;margin-top:2.5rem;">
+      <a href="#" class="btn-gold-outline" style="font-size:1rem;padding:0.875rem 2.5rem;">EXPLORE THE FULL COLLECTION</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCK 4: PROMOTIONS ===== -->
+<section id="promotions" style="background:var(--primary);padding:5rem 1.5rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <h2 class="font-royal" data-aos="fade-up" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;text-align:center;margin-bottom:0.5rem;color:#FFFFFF;">
+      Exclusive Royal Offers
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center;color:var(--text-muted);margin-bottom:3rem;">
+      Privileges reserved for our distinguished members
+    </p>
+
+    <div class="promo-grid">
+
+      <!-- Promo 1 -->
+      <div class="card-gold-border backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl p-6" data-aos="fade-up" data-aos-delay="100" style="padding:2rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:2rem;">calendar_month</span>
+          <h3 class="font-royal" style="font-size:1.25rem;font-weight:700;color:#FFFFFF;">Weekly Crown Reload</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.75rem;">
+          Start your week with a royal boost - deposit match every Monday
+        </p>
+        <a href="#" class="btn-gold" style="padding:0.7rem 1.6rem;font-size:0.85rem;">CLAIM OFFER</a>
+      </div>
+
+      <!-- Promo 2 -->
+      <div class="card-gold-border backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl p-6" data-aos="fade-up" data-aos-delay="200" style="padding:2rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:2rem;">emoji_events</span>
+          <h3 class="font-royal" style="font-size:1.25rem;font-weight:700;color:#FFFFFF;">Drops &amp; Wins</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;margin-bottom:0.5rem;">
+          EUR 6,000,000 in tournament prizes
+        </p>
+        <p style="color:#C9A84C;font-size:0.85rem;font-weight:600;margin-bottom:1.75rem;">Daily drops, weekly tournaments</p>
+        <a href="#" class="btn-gold" style="padding:0.7rem 1.6rem;font-size:0.85rem;">ENTER TOURNAMENT</a>
+      </div>
+
+      <!-- Promo 3 -->
+      <div class="card-gold-border backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl p-6" data-aos="fade-up" data-aos-delay="300" style="padding:2rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:2rem;">savings</span>
+          <h3 class="font-royal" style="font-size:1.25rem;font-weight:700;color:#FFFFFF;">Royal Cashback</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.75rem;">
+          Weekly cashback on every wager - your safety net at the tables
+        </p>
+        <a href="#" class="btn-gold" style="padding:0.7rem 1.6rem;font-size:0.85rem;">LEARN MORE</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCK 5: LIVE CASINO ===== -->
+<section id="live" style="background:var(--surface);padding:5rem 1.5rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <!-- Section header with image -->
+    <div style="position:relative;border-radius:1.25rem;overflow:hidden;margin-bottom:3rem;">
+      <img src="https://images.pexels.com/photos/7594620/pexels-photo-7594620.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+           alt="A man in formal attire plays roulette in a luxurious casino under a chandelier."
+           loading="lazy"
+           style="width:100%;height:280px;object-fit:cover;display:block;" />
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(26,15,46,0.92) 0%,rgba(26,15,46,0.5) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:center;padding:2.5rem;">
+        <h2 class="font-royal" data-aos="fade-up" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:#FFFFFF;margin-bottom:0.5rem;">
+          The Live Palace
+        </h2>
+        <p data-aos="fade-up" data-aos-delay="100" style="color:var(--text-muted);font-size:1rem;max-width:400px;">
+          Real dealers. Real elegance. Real winnings.
+        </p>
+      </div>
+    </div>
+
+    <div class="live-grid">
+
+      <!-- Live Game 1 -->
+      <div class="glass" data-aos="fade-up" data-aos-delay="100" style="padding:1.5rem;text-align:center;transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(201,168,76,0.5)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.2)';this.style.transform='translateY(0)'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;">casino</span>
+        </div>
+        <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Speed Roulette</p>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">Evolution Gaming</p>
+        <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.82rem;">JOIN TABLE</a>
+      </div>
+
+      <!-- Live Game 2 -->
+      <div class="glass" data-aos="fade-up" data-aos-delay="150" style="padding:1.5rem;text-align:center;transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(201,168,76,0.5)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.2)';this.style.transform='translateY(0)'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;">style</span>
+        </div>
+        <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Blackjack 77 Ruby</p>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">Evolution Gaming</p>
+        <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.82rem;">JOIN TABLE</a>
+      </div>
+
+      <!-- Live Game 3 -->
+      <div class="glass" data-aos="fade-up" data-aos-delay="200" style="padding:1.5rem;text-align:center;transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(201,168,76,0.5)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.2)';this.style.transform='translateY(0)'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;">radio_button_checked</span>
+        </div>
+        <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Mega Roulette</p>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">Pragmatic Play Live</p>
+        <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.82rem;">JOIN TABLE</a>
+      </div>
+
+      <!-- Live Game 4 -->
+      <div class="glass" data-aos="fade-up" data-aos-delay="250" style="padding:1.5rem;text-align:center;transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(201,168,76,0.5)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.2)';this.style.transform='translateY(0)'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;">trip_origin</span>
+        </div>
+        <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Mega Wheel</p>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">Pragmatic Play Live</p>
+        <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.82rem;">JOIN TABLE</a>
+      </div>
+
+      <!-- Live Game 5 -->
+      <div class="glass" data-aos="fade-up" data-aos-delay="300" style="padding:1.5rem;text-align:center;transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(201,168,76,0.5)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.2)';this.style.transform='translateY(0)'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;">table_bar</span>
+        </div>
+        <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Immersive Roulette Deluxe</p>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">Evolution Gaming</p>
+        <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.82rem;">JOIN TABLE</a>
+      </div>
+
+      <!-- Live Game 6 -->
+      <div class="glass" data-aos="fade-up" data-aos-delay="350" style="padding:1.5rem;text-align:center;transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(201,168,76,0.5)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.2)';this.style.transform='translateY(0)'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;">cake</span>
+        </div>
+        <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Sweet Bonanza Candyland</p>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;">Pragmatic Play Live</p>
+        <a href="#" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.82rem;">JOIN TABLE</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section style="background:var(--primary);padding:5rem 1.5rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <h2 class="font-royal" data-aos="fade-up" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;text-align:center;margin-bottom:0.5rem;color:#FFFFFF;">
+      What Our Members Say
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center;color:var(--text-muted);margin-bottom:3rem;">
+      Trusted by players across Europe
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+
+      <div class="glass backdrop-blur-md" data-aos="fade-up" data-aos-delay="100" style="padding:2rem;position:relative;overflow:hidden;">
+        <span class="quote-mark">"</span>
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-top:1.5rem;">
+          <img src="https://images.pexels.com/photos/5920856/pexels-photo-5920856.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="A man enjoying a win at a casino table, holding cash with a counting machine and a drink nearby."
+               loading="lazy"
+               style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #C9A84C;" />
+          <div>
+            <p style="font-weight:700;color:#FFFFFF;font-size:0.95rem;">Viktor M.</p>
+            <p style="color:var(--text-muted);font-size:0.78rem;">Riga, Latvia</p>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">"The VIP treatment here is unlike anything I have experienced. Personal account manager, fast payouts, and bonuses that actually reward loyalty. RoyalFlare is my permanent home."</p>
+        <div style="display:flex;gap:0.2rem;margin-top:1rem;">
+          <span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span>
+        </div>
+      </div>
+
+      <div class="glass backdrop-blur-md" data-aos="fade-up" data-aos-delay="200" style="padding:2rem;position:relative;overflow:hidden;">
+        <span class="quote-mark">"</span>
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-top:1.5rem;">
+          <img src="https://images.pexels.com/photos/7594620/pexels-photo-7594620.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="A man in formal attire plays roulette in a luxurious casino under a chandelier."
+               loading="lazy"
+               style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #C9A84C;" />
+          <div>
+            <p style="font-weight:700;color:#FFFFFF;font-size:0.95rem;">Lukas B.</p>
+            <p style="color:var(--text-muted);font-size:0.78rem;">Berlin, Germany</p>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">"Withdrew EUR 8,400 in under two hours. Zero friction, zero nonsense. The live tables load instantly and the dealers are professional. This is how a casino should operate."</p>
+        <div style="display:flex;gap:0.2rem;margin-top:1rem;">
+          <span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span>
+        </div>
+      </div>
+
+      <div class="glass backdrop-blur-md" data-aos="fade-up" data-aos-delay="300" style="padding:2rem;position:relative;overflow:hidden;">
+        <span class="quote-mark">"</span>
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-top:1.5rem;">
+          <img src="https://images.pexels.com/photos/6963313/pexels-photo-6963313.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+               alt="A young man in focus enjoys a game of poker indoors with drinks and poker chips on a table."
+               loading="lazy"
+               style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #C9A84C;" />
+          <div>
+            <p style="font-weight:700;color:#FFFFFF;font-size:0.95rem;">Andrei K.</p>
+            <p style="color:var(--text-muted);font-size:0.78rem;">Warsaw, Poland</p>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">"The 250% welcome bonus was what brought me in - the quality of the games is what made me stay. Gates of Olympus hits differently on this platform. Absolutely recommended."</p>
+        <div style="display:flex;gap:0.2rem;margin-top:1rem;">
+          <span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span><span style="color:#C9A84C;">&#9733;</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING / WELCOME TIERS ===== -->
+<section style="background:var(--surface);padding:5rem 1.5rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <h2 class="font-royal" data-aos="fade-up" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;text-align:center;margin-bottom:0.5rem;color:#FFFFFF;">
+      Your Welcome Package
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center;color:var(--text-muted);margin-bottom:3rem;">
+      First deposit. Maximum reward. No compromise.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:900px;margin:0 auto;">
+
+      <div class="glass backdrop-blur-md" data-aos="fade-up" data-aos-delay="100" style="padding:2rem;text-align:center;border-color:rgba(201,168,76,0.15);">
+        <span class="material-symbols-outlined" style="color:#C9A84C;font-size:2.5rem;display:block;margin-bottom:1rem;">looks_one</span>
+        <h3 class="font-royal" style="font-size:1.4rem;color:#FFFFFF;margin-bottom:0.5rem;">Silver Welcome</h3>
+        <p class="gold-gradient-text" style="font-size:2rem;font-weight:700;margin-bottom:0.5rem;">150%</p>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">Up to EUR 500 + 50 Free Spins</p>
+        <p style="color:var(--text-muted);font-size:0.8rem;">Min. deposit EUR 20</p>
+      </div>
+
+      <div class="card-gold-border backdrop-blur-md" data-aos="fade-up" data-aos-delay="200" style="padding:2rem;text-align:center;border-color:#C9A84C;box-shadow:0 0 40px rgba(201,168,76,0.15);position:relative;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#C9A84C,#E8D48B);color:#1A0F2E;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;padding:0.3rem 0.8rem;border-radius:999px;">BEST VALUE</div>
+        <span class="material-symbols-outlined" style="color:#C9A84C;font-size:2.5rem;display:block;margin-bottom:1rem;">workspace_premium</span>
+        <h3 class="font-royal" style="font-size:1.4rem;color:#FFFFFF;margin-bottom:0.5rem;">Royal Welcome</h3>
+        <p class="gold-gradient-text" style="font-size:2rem;font-weight:700;margin-bottom:0.5rem;">250%</p>
+        <p style="color:#C9A84C;font-size:0.85rem;font-weight:600;margin-bottom:0.5rem;">Up to EUR 2,500 + 250 Free Spins</p>
+        <p style="color:var(--text-muted);font-size:0.8rem;">Min. deposit EUR 20</p>
+      </div>
+
+      <div class="glass backdrop-blur-md" data-aos="fade-up" data-aos-delay="300" style="padding:2rem;text-align:center;">
+        <span class="material-symbols-outlined" style="color:#C9A84C;font-size:2.5rem;display:block;margin-bottom:1rem;">looks_3</span>
+        <h3 class="font-royal" style="font-size:1.4rem;color:#FFFFFF;margin-bottom:0.5rem;">VIP Initiation</h3>
+        <p class="gold-gradient-text" style="font-size:2rem;font-weight:700;margin-bottom:0.5rem;">200%</p>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">Up to EUR 1,500 + 150 Free Spins + VIP Fast-Track</p>
+        <p style="color:var(--text-muted);font-size:0.8rem;">Min. deposit EUR 50</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCK 6: VIP ===== -->
+<section id="vip" class="vip-bg" style="padding:5rem 1.5rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="vip-split">
+
+      <!-- Left: tier visualization -->
+      <div data-aos="fade-up">
+        <h2 class="font-royal" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:#FFFFFF;margin-bottom:0.75rem;">
+          The Royal Circle
+        </h2>
+        <p style="color:var(--text-muted);font-size:1rem;margin-bottom:2rem;line-height:1.7;">
+          Ascend the ranks. Unlock extraordinary privileges.
+        </p>
+
+        <!-- Tiers -->
+        <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem;">
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <span style="color:var(--text-muted);font-size:0.75rem;min-width:56px;font-weight:600;">BRONZE</span>
+            <div class="tier-bar-track" style="flex:1;"><div style="height:100%;width:100%;background:rgba(180,120,60,0.5);border-radius:999px;"></div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <span style="color:var(--text-muted);font-size:0.75rem;min-width:56px;font-weight:600;">SILVER</span>
+            <div class="tier-bar-track" style="flex:1;"><div style="height:100%;width:72%;background:linear-gradient(90deg,rgba(180,180,180,0.6),rgba(220,220,220,0.4));border-radius:999px;"></div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <span style="color:#C9A84C;font-size:0.75rem;min-width:56px;font-weight:700;">GOLD</span>
+            <div class="tier-bar-track" style="flex:1;"><div class="tier-bar-fill"></div></div>
+            <span style="color:#C9A84C;font-size:0.72rem;font-weight:600;white-space:nowrap;">YOU ARE HERE</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <span style="color:var(--text-muted);font-size:0.75rem;min-width:56px;font-weight:600;">PLATINUM</span>
+            <div class="tier-bar-track" style="flex:1;"><div style="height:100%;width:0%;background:linear-gradient(90deg,#C9A84C,#E8D48B);border-radius:999px;"></div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <span style="color:var(--text-muted);font-size:0.75rem;min-width:56px;font-weight:600;">DIAMOND</span>
+            <div class="tier-bar-track" style="flex:1;"></div>
+          </div>
+        </div>
+
+        <p style="color:var(--text-muted);font-size:0.82rem;">
+          <span style="color:#C9A84C;font-weight:700;">1,250 pts</span> until your next tier upgrade
+        </p>
+      </div>
+
+      <!-- Right: benefits -->
+      <div data-aos="fade-up" data-aos-delay="150">
+        <h3 class="font-royal" style="font-size:1.25rem;color:#C9A84C;margin-bottom:1.5rem;font-weight:700;">Your VIP Privileges</h3>
+
+        <div style="display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2.5rem;">
+
+          <div class="glass" style="padding:1.25rem;display:flex;align-items:flex-start;gap:1rem;">
+            <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;flex-shrink:0;">person_raised_hand</span>
+            <div>
+              <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Personal Concierge</p>
+              <p style="color:var(--text-muted);font-size:0.85rem;">Dedicated account manager for your every need</p>
+            </div>
+          </div>
+
+          <div class="glass" style="padding:1.25rem;display:flex;align-items:flex-start;gap:1rem;">
+            <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;flex-shrink:0;">trending_up</span>
+            <div>
+              <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Elite Cashback</p>
+              <p style="color:var(--text-muted);font-size:0.85rem;">Higher return rates reserved for inner circle members</p>
+            </div>
+          </div>
+
+          <div class="glass" style="padding:1.25rem;display:flex;align-items:flex-start;gap:1rem;">
+            <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;flex-shrink:0;">bolt</span>
+            <div>
+              <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Priority Withdrawals</p>
+              <p style="color:var(--text-muted);font-size:0.85rem;">Your winnings processed before the queue</p>
+            </div>
+          </div>
+
+          <div class="glass" style="padding:1.25rem;display:flex;align-items:flex-start;gap:1rem;">
+            <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.5rem;flex-shrink:0;">redeem</span>
+            <div>
+              <p style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">Bespoke Offers</p>
+              <p style="color:var(--text-muted);font-size:0.85rem;">Promotions tailored to your play style</p>
+            </div>
+          </div>
+
+        </div>
+
+        <a href="#" class="btn-gold" style="padding:1rem 2.5rem;font-size:1rem;">REQUEST VIP ACCESS</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section style="background:var(--primary);padding:5rem 1.5rem;">
+  <div style="max-width:800px;margin:0 auto;">
+    <h2 class="font-royal" data-aos="fade-up" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;text-align:center;margin-bottom:0.5rem;color:#FFFFFF;">
+      Royal FAQ
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center;color:var(--text-muted);margin-bottom:3rem;">
+      Everything you need to know before you begin
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+
+      <details data-aos="fade-up" data-aos-delay="100" style="border:1px solid rgba(201,168,76,0.25);border-radius:0.875rem;overflow:hidden;">
+        <summary style="padding:1.25rem 1.5rem;cursor:pointer;font-weight:600;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;background:rgba(26,15,46,0.7);list-style:none;user-select:none;">
+          How do I claim the 250% welcome bonus?
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.2rem;flex-shrink:0;">expand_more</span>
+        </summary>
+        <div style="padding:1.25rem 1.5rem;background:rgba(26,15,46,0.4);color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+          Register your account, navigate to the Cashier, make your first deposit of at least EUR 20, and select the Royal Welcome bonus. The 250% match up to EUR 2,500 plus 250 Free Spins will be credited instantly. Terms and conditions apply.
+        </div>
+      </details>
+
+      <details data-aos="fade-up" data-aos-delay="150" style="border:1px solid rgba(201,168,76,0.25);border-radius:0.875rem;overflow:hidden;">
+        <summary style="padding:1.25rem 1.5rem;cursor:pointer;font-weight:600;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;background:rgba(26,15,46,0.7);list-style:none;user-select:none;">
+          What payment methods are accepted?
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.2rem;flex-shrink:0;">expand_more</span>
+        </summary>
+        <div style="padding:1.25rem 1.5rem;background:rgba(26,15,46,0.4);color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+          We accept Visa, Mastercard, Interac, and a range of e-wallets and bank transfer options. All transactions are encrypted and processed instantly. Withdrawal times vary by method but VIP members enjoy priority processing.
+        </div>
+      </details>
+
+      <details data-aos="fade-up" data-aos-delay="200" style="border:1px solid rgba(201,168,76,0.25);border-radius:0.875rem;overflow:hidden;">
+        <summary style="padding:1.25rem 1.5rem;cursor:pointer;font-weight:600;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;background:rgba(26,15,46,0.7);list-style:none;user-select:none;">
+          How does the VIP Royal Circle program work?
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.2rem;flex-shrink:0;">expand_more</span>
+        </summary>
+        <div style="padding:1.25rem 1.5rem;background:rgba(26,15,46,0.4);color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+          Every wager earns loyalty points. Accumulate points to progress through Bronze, Silver, Gold, Platinum, and Diamond tiers. Higher tiers unlock a personal account manager, elite cashback rates, priority withdrawals, and bespoke promotional offers.
+        </div>
+      </details>
+
+      <details data-aos="fade-up" data-aos-delay="250" style="border:1px solid rgba(201,168,76,0.25);border-radius:0.875rem;overflow:hidden;">
+        <summary style="padding:1.25rem 1.5rem;cursor:pointer;font-weight:600;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;background:rgba(26,15,46,0.7);list-style:none;user-select:none;">
+          Are the games provably fair?
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.2rem;flex-shrink:0;">expand_more</span>
+        </summary>
+        <div style="padding:1.25rem 1.5rem;background:rgba(26,15,46,0.4);color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+          All games are provided by licensed studios including Evolution, Pragmatic Play, Novomatic, Play'n GO, and NetEnt. Each game is certified by independent testing laboratories and uses RNG-verified outcomes. RTP information is available for every title.
+        </div>
+      </details>
+
+      <details data-aos="fade-up" data-aos-delay="300" style="border:1px solid rgba(201,168,76,0.25);border-radius:0.875rem;overflow:hidden;">
+        <summary style="padding:1.25rem 1.5rem;cursor:pointer;font-weight:600;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;background:rgba(26,15,46,0.7);list-style:none;user-select:none;">
+          What responsible gaming tools are available?
+          <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.2rem;flex-shrink:0;">expand_more</span>
+        </summary>
+        <div style="padding:1.25rem 1.5rem;background:rgba(26,15,46,0.4);color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+          We offer deposit limits, session time reminders, self-exclusion options, and reality checks. Our responsible gaming tools are accessible directly from your account settings. If you feel your gambling is causing concern, please contact our support team or visit BeGambleAware.org.
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section style="background:var(--surface);padding:6rem 1.5rem;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(201,168,76,0.07) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="max-width:680px;margin:0 auto;position:relative;z-index:1;" data-aos="fade-up">
+    <span class="material-symbols-outlined" style="color:#C9A84C;font-size:3rem;display:block;margin-bottom:1.5rem;filter:drop-shadow(0 0 16px rgba(201,168,76,0.4));">diamond</span>
+    <h2 class="font-royal" style="font-size:clamp(1.75rem,5vw,3rem);font-weight:700;color:#FFFFFF;margin-bottom:1rem;">
+      Your Throne Awaits
+    </h2>
+    <p style="color:var(--text-muted);font-size:1.05rem;line-height:1.7;margin-bottom:2.5rem;">
+      Join thousands of players who have already claimed their crown. First deposit matches 250%. 250 Free Spins guaranteed. Royal treatment from day one.
+    </p>
+    <a href="#" class="btn-gold-shimmer" style="font-size:1.15rem;padding:1.2rem 3.5rem;text-decoration:none;">
+      CLAIM YOUR CROWN
+    </a>
+    <p style="margin-top:1.25rem;font-size:0.78rem;color:var(--text-muted);">18+ | T&amp;C apply | Play responsibly | GamCare</p>
+  </div>
+</section>
+
+<!-- ===== BLOCK 7: FOOTER ===== -->
+<footer class="footer-bg" style="padding:4rem 1.5rem 2rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <!-- Brand tagline -->
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:0.75rem;">
+        <span class="material-symbols-outlined" style="color:#C9A84C;font-size:1.6rem;">diamond</span>
+        <span class="font-royal" style="color:#C9A84C;font-size:1.25rem;font-weight:700;">RoyalFlare Casino</span>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.85rem;font-style:italic;">Where Fortune Meets Elegance</p>
+    </div>
+
+    <!-- Footer columns -->
+    <div class="footer-cols" style="margin-bottom:3rem;">
+      <div>
+        <h4 style="color:#C9A84C;font-weight:700;font-size:0.85rem;letter-spacing:0.08em;margin-bottom:1rem;">ABOUT</h4>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">About Us</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Contact</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Affiliates</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Blog</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#C9A84C;font-weight:700;font-size:0.85rem;letter-spacing:0.08em;margin-bottom:1rem;">GAMES</h4>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="#games" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Crown Slots</a>
+          <a href="#live" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Live Palace</a>
+          <a href="#games" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Grand Jackpots</a>
+          <a href="#games" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Table Royale</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#C9A84C;font-weight:700;font-size:0.85rem;letter-spacing:0.08em;margin-bottom:1rem;">SUPPORT</h4>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Help Center</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">FAQ</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Email Support</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Live Chat</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#C9A84C;font-weight:700;font-size:0.85rem;letter-spacing:0.08em;margin-bottom:1rem;">LEGAL</h4>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Privacy Policy</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Cookie Policy</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Terms &amp; Conditions</a>
+          <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='var(--text-muted)'">Responsible Gaming</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment icons -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-bottom:2rem;">
+      <span class="payment-icon">VISA</span>
+      <span class="payment-icon">MASTERCARD</span>
+      <span class="payment-icon">INTERAC</span>
+      <span class="payment-icon">SKRILL</span>
+      <span class="payment-icon">NETELLER</span>
+      <span class="payment-icon">BTC</span>
+    </div>
+
+    <!-- Provider logos -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin-bottom:2.5rem;">
+      <span style="font-size:0.7rem;color:rgba(184,169,212,0.4);font-weight:600;letter-spacing:0.04em;">Evolution</span>
+      <span style="color:rgba(74,45,122,0.5);font-size:0.7rem;">|</span>
+      <span style="font-size:0.7rem;color:rgba(184,169,212,0.4);font-weight:600;letter-spacing:0.04em;">Pragmatic Play</span>
+      <span style="color:rgba(74,45,122,0.5);font-size:0.7rem;">|</span>
+      <span style="font-size:0.7rem;color:rgba(184,169,212,0.4);font-weight:600;letter-spacing:0.04em;">Play'n GO</span>
+      <span style="color:rgba(74,45,122,0.5);font-size:0.7rem;">|</span>
+      <span style="font-size:0.7rem;color:rgba(184,169,212,0.4);font-weight:600;letter-spacing:0.04em;">NetEnt</span>
+      <span style="color:rgba(74,45,122,0.5);font-size:0.7rem;">|</span>
+      <span style="font-size:0.7rem;color:rgba(184,169,212,0.4);font-weight:600;letter-spacing:0.04em;">Red Tiger</span>
+      <span style="color:rgba(74,45,122,0.5);font-size:0.7rem;">|</span>
+      <span style="font-size:0.7rem;color:rgba(184,169,212,0.4);font-weight:600;letter-spacing:0.04em;">Yggdrasil</span>
+    </div>
+
+    <!-- 18+ & responsible gaming -->
+    <div style="text-align:center;margin-bottom:2rem;">
+      <p style="color:var(--text-muted);font-size:0.8rem;line-height:1.7;max-width:760px;margin:0 auto;">
+        Gambling can be addictive. Play responsibly. RoyalFlare Casino only accepts players aged 18 and above. If you or someone you know has a gambling problem, please seek help at <span style="color:#C9A84C;">BeGambleAware.org</span> or <span style="color:#C9A84C;">GamCare.org.uk</span>.
+      </p>
+    </div>
+
+    <!-- Copyright & badges -->
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(201,168,76,0.1);">
+      <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:0.375rem;padding:0.35rem 0.7rem;font-size:0.8rem;font-weight:700;color:var(--text-muted);">18+</span>
+      <p style="color:rgba(184,169,212,0.5);font-size:0.78rem;">&copy; 2026 RoyalFlare Casino. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // AOS init
+  AOS.init({ duration: 800, once: true });
+
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('hamburger-icon');
+    menu.classList.toggle('open');
+    icon.textContent = menu.classList.contains('open') ? 'close' : 'menu';
+  }
+
+  function closeMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('hamburger-icon');
+    menu.classList.remove('open');
+    icon.textContent = 'menu';
+  }
+
+  // Desktop nav show/hide via CSS media query sim
+  function handleResize() {
+    const w = window.innerWidth;
+    const desktopLinks = document.getElementById('desktop-nav-links');
+    const navCta = document.getElementById('nav-cta');
+    const hamburger = document.getElementById('hamburger-btn');
+    if (w >= 768) {
+      desktopLinks.style.display = 'flex';
+      navCta.style.display = 'inline-block';
+      hamburger.style.display = 'none';
+      closeMobileMenu();
+    } else {
+      desktopLinks.style.display = 'none';
+      navCta.style.display = 'none';
+      hamburger.style.display = 'block';
+    }
+  }
+
+  window.addEventListener('resize', handleResize);
+  handleResize();
+
+  // Tab active state
+  function setActiveTab(el) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
